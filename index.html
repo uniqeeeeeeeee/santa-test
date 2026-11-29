@@ -78,14 +78,7 @@ h2{font-size:1.4rem;font-weight:900;margin:30px 0 14px}
 .fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;gap:10px}
 .fab button{padding:0;width:46px;height:46px;font-size:1.3rem;background:var(--card);color:var(--text);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
 .fab button.off{opacity:.55;filter:grayscale(1)}
-.tree{margin-top:18px;text-align:center}
-.tree svg{width:150px;height:160px}
-.gifts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;max-width:520px;margin:0 auto}
-.gift{width:30px;height:32px}
-.gift svg{display:block}
-.gift.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes pop{from{transform:translateY(-30px) scale(.3);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.bl,.gift.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.bl{animation:none}}
 </style>
 </head>
 <body>
@@ -143,19 +136,6 @@ h2{font-size:1.4rem;font-weight:900;margin:30px 0 14px}
     <p class="note" style="margin:12px 0 0;font-size:.9rem" data-i="hint">Заполняйте вишлист с одного устройства: анкета привязана к браузеру.</p>
   </form>
 
-  <div class="card tree">
-    <svg viewBox="0 -8 140 156" aria-hidden="true">
-      <rect x="62" y="124" width="16" height="20" rx="2" fill="#7a4a21"/>
-      <polygon points="70,10 100,52 40,52" fill="#2f9a60"/>
-      <polygon points="70,34 108,84 32,84" fill="#278050"/>
-      <polygon points="70,60 116,122 24,122" fill="#1f6b43"/>
-      <path d="M70 -4 l3.6 7.8 8.4 1 -6.2 5.8 1.7 8.4 -7.5 -4.1 -7.5 4.1 1.7 -8.4 -6.2 -5.8 8.4 -1z" fill="#f6b73c"/>
-      <circle cx="62" cy="40" r="3.5" fill="#d62839"/><circle cx="78" cy="56" r="3.5" fill="#f6b73c"/><circle cx="52" cy="72" r="3.5" fill="#f6b73c"/><circle cx="84" cy="80" r="3.5" fill="#d62839"/><circle cx="64" cy="100" r="3.5" fill="#d62839"/><circle cx="88" cy="108" r="3.5" fill="#f6b73c"/><circle cx="46" cy="110" r="3.5" fill="#f6b73c"/>
-    </svg>
-    <div id="gifts" class="gifts"></div>
-    <p id="giftcap" class="note" style="margin:10px 0 0;font-weight:800"></p>
-  </div>
-
   <h2><span data-i="h2">Вишлисты участников</span> <span id="count" class="note"></span></h2>
   <div id="list" class="grid"><p class="empty" data-i="loading">Загрузка…</p></div>
 </div>
@@ -189,8 +169,7 @@ nCfg:"Сайт ещё не подключён к базе данных: впиш
 nSlow:"Данные загружаются дольше обычного. Проверьте соединение.",nLoad:"Не удалось загрузить вишлисты. Обновите страницу.",
 sFill:"Укажите имя и что вы хотите",sWait:"Подождите, данные ещё загружаются",sHave:"Вы уже заполнили вишлист",confirm:"Сохранить вишлист? Потом изменить его будет нельзя.",
 saving:"Сохраняем…",saved:"Сохранено ✓",sFail:"Не удалось сохранить. Попробуйте ещё раз",thanks:"Спасибо! Жду подарков 🎁",
-p1:"Хо-хо-хо! 🎄",p2:"Заполни вишлист! 🎁",p3:"Я слежу за подарками 👀",p4:"С Новым годом! ✨",
-treeEmpty:"Под ёлкой пока пусто — будьте первым!",treeN:n=>"Подарков под ёлкой: "+n,tSnow:"Снег",tLights:"Гирлянда"},
+p1:"Хо-хо-хо! 🎄",p2:"Заполни вишлист! 🎁",p3:"Я слежу за подарками 👀",p4:"С Новым годом! ✨",tSnow:"Снег",tLights:"Гирлянда"},
 uz:{tag:"🎁 Yangi yil",h1:"Maxfiy Santa",sub:"Istaklar ro‘yxatingizni to‘ldiring — barcha ishtirokchilar uni o‘qiy oladi.",sum:"Sovg‘aning minimal narxi — 200 000 so‘m",
 done:"✅ Istaklar ro‘yxatingiz saqlandi. Uni qayta to‘ldirib yoki o‘zgartirib bo‘lmaydi — tuzatish kerak bo‘lsa, tashkilotchiga yozing.",
 lName:"Ismingiz *",lWants:"Nima olishni istardingiz *",phWants:"Sovg‘a g‘oyalari, qiziqishlar, yoqtirgan narsalar…",lLinks:"Xohlagan narsalaringiz havolalari",phLinks:"Har bir havola yangi qatordan",lNo:"Nima sovg‘a qilinmasin",
@@ -200,8 +179,7 @@ nCfg:"Sayt hali ma’lumotlar bazasiga ulanmagan: index.html boshidagi firebaseC
 nSlow:"Ma’lumotlar odatdagidan uzoqroq yuklanmoqda. Internetni tekshiring.",nLoad:"Ro‘yxatlarni yuklab bo‘lmadi. Sahifani yangilang.",
 sFill:"Ism va xohlagan narsangizni kiriting",sWait:"Kuting, ma’lumotlar yuklanmoqda",sHave:"Siz allaqachon to‘ldirgansiz",confirm:"Saqlansinmi? Keyin o‘zgartirib bo‘lmaydi.",
 saving:"Saqlanmoqda…",saved:"Saqlandi ✓",sFail:"Saqlab bo‘lmadi. Qayta urinib ko‘ring",thanks:"Rahmat! Sovg‘alarni kutaman 🎁",
-p1:"Ho-ho-ho! 🎄",p2:"Istaklaringni yoz! 🎁",p3:"Sovg‘alarni kuzatib turibman 👀",p4:"Yangi yil bilan! ✨",
-treeEmpty:"Archa ostida hozircha bo‘sh — birinchi bo‘ling!",treeN:n=>"Archa ostidagi sovg‘alar: "+n,tSnow:"Qor",tLights:"Girlyanda"}
+p1:"Ho-ho-ho! 🎄",p2:"Istaklaringni yoz! 🎁",p3:"Sovg‘alarni kuzatib turibman 👀",p4:"Yangi yil bilan! ✨",tSnow:"Qor",tLights:"Girlyanda"}
 };
 let LANG="ru";
 const T=(k,a)=>{const v=I18N[LANG][k];return typeof v==="function"?v(a):v};
@@ -231,30 +209,10 @@ function addText(el,text){
   });
 }
 
-const seen=new Set();
-const GC=[["#d62839","#f6b73c"],["#1d6b4f","#ffffff"],["#f6b73c","#d62839"],["#3a7bd5","#ffffff"],["#8e44ad","#f6b73c"]];
-function giftSvg(c,r){
-  return '<svg viewBox="0 0 30 32" width="30" height="32" aria-hidden="true"><rect x="3" y="12" width="24" height="18" rx="3" fill="'+c+'"/><rect x="1" y="9" width="28" height="7" rx="2.5" fill="'+c+'"/><rect x="1" y="9" width="28" height="7" rx="2.5" fill="#000" opacity=".14"/><rect x="13" y="9" width="4" height="21" fill="'+r+'"/><ellipse cx="10" cy="6" rx="5" ry="3" transform="rotate(-20 10 6)" fill="none" stroke="'+r+'" stroke-width="2.2"/><ellipse cx="20" cy="6" rx="5" ry="3" transform="rotate(20 20 6)" fill="none" stroke="'+r+'" stroke-width="2.2"/><circle cx="15" cy="8" r="2.4" fill="'+r+'"/></svg>';
-}
-function renderTree(docs){
-  const box=$("gifts");box.textContent="";
-  docs.slice(0,60).forEach((x,i)=>{
-    let h=0;for(const ch of x.id)h=(h*31+ch.charCodeAt(0))>>>0;
-    const c=GC[h%GC.length],isNew=!seen.has(x.id),g=document.createElement("div");
-    g.className="gift"+(isNew?" pop":"");
-    g.innerHTML=giftSvg(c[0],c[1]);
-    if(isNew)g.style.animationDelay=(i*60)+"ms";
-    box.appendChild(g);
-  });
-  docs.forEach(x=>seen.add(x.id));
-  $("giftcap").textContent=docs.length?T("treeN",docs.length):T("treeEmpty");
-}
-
 function render(docs){
   const list=$("list");list.textContent="";
   $("count").textContent=docs.length?"("+docs.length+")":"";
   docs.sort((a,b)=>(a.id===myId?-1:b.id===myId?1:0)||String(a.d.name||"").localeCompare(String(b.d.name||""),LANG));
-  renderTree(docs);
   if(!docs.length){const p=document.createElement("p");p.className="empty";p.textContent=T("empty");list.appendChild(p);return}
   docs.forEach(x=>{
     const c=document.createElement("div");c.className="card w"+(x.id===myId?" me":"");
