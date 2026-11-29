@@ -81,9 +81,8 @@ h2{font-size:1.4rem;font-weight:900;margin:30px 0 14px}
 .tree{margin-top:18px;text-align:center}
 .tree svg{width:150px;height:160px}
 .gifts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;max-width:520px;margin:0 auto}
-.gift{position:relative;width:28px;height:24px;margin-top:6px;background:var(--c);border-radius:4px}
-.gift::before{content:"";position:absolute;left:11px;top:0;width:6px;height:100%;background:var(--r)}
-.gift::after{content:"";position:absolute;left:8px;top:-7px;width:12px;height:8px;border:3px solid var(--r);border-bottom:0;border-radius:8px 8px 0 0}
+.gift{width:30px;height:32px}
+.gift svg{display:block}
 .gift.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes pop{from{transform:translateY(-30px) scale(.3);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.bl,.gift.pop{animation:none}}
@@ -234,13 +233,16 @@ function addText(el,text){
 
 const seen=new Set();
 const GC=[["#d62839","#f6b73c"],["#1d6b4f","#ffffff"],["#f6b73c","#d62839"],["#3a7bd5","#ffffff"],["#8e44ad","#f6b73c"]];
+function giftSvg(c,r){
+  return '<svg viewBox="0 0 30 32" width="30" height="32" aria-hidden="true"><rect x="3" y="12" width="24" height="18" rx="3" fill="'+c+'"/><rect x="1" y="9" width="28" height="7" rx="2.5" fill="'+c+'"/><rect x="1" y="9" width="28" height="7" rx="2.5" fill="#000" opacity=".14"/><rect x="13" y="9" width="4" height="21" fill="'+r+'"/><ellipse cx="10" cy="6" rx="5" ry="3" transform="rotate(-20 10 6)" fill="none" stroke="'+r+'" stroke-width="2.2"/><ellipse cx="20" cy="6" rx="5" ry="3" transform="rotate(20 20 6)" fill="none" stroke="'+r+'" stroke-width="2.2"/><circle cx="15" cy="8" r="2.4" fill="'+r+'"/></svg>';
+}
 function renderTree(docs){
   const box=$("gifts");box.textContent="";
   docs.slice(0,60).forEach((x,i)=>{
     let h=0;for(const ch of x.id)h=(h*31+ch.charCodeAt(0))>>>0;
     const c=GC[h%GC.length],isNew=!seen.has(x.id),g=document.createElement("div");
     g.className="gift"+(isNew?" pop":"");
-    g.style.setProperty("--c",c[0]);g.style.setProperty("--r",c[1]);
+    g.innerHTML=giftSvg(c[0],c[1]);
     if(isNew)g.style.animationDelay=(i*60)+"ms";
     box.appendChild(g);
   });
