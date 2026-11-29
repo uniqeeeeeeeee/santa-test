@@ -67,9 +67,10 @@ h2{font-size:1.4rem;font-weight:900;margin:30px 0 14px}
 
 .hero{padding-top:calc(48px + env(safe-area-inset-top,0px))}
 @media (min-width:700px){.hero{padding-top:calc(62px + env(safe-area-inset-top,0px))}}
-.garland{position:absolute;top:env(safe-area-inset-top,0px);left:0;width:100%;height:40px;pointer-events:none;z-index:2}
-.bulb{fill:currentColor;filter:drop-shadow(0 0 3px currentColor);animation:blink 1.6s ease-in-out infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.garland{position:absolute;top:env(safe-area-inset-top,0px);left:0;width:100%;height:46px;pointer-events:none;z-index:2}
+.bl{color:var(--c);animation:twinkle 1.8s ease-in-out infinite}
+.bl .g{fill:currentColor;filter:drop-shadow(0 0 4px currentColor)}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.4}}
 .toprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .lang{display:inline-flex;background:rgba(255,255,255,.18);border-radius:99px;padding:2px}
 .lang button{padding:3px 12px;font-size:.8rem;background:transparent;box-shadow:none;color:#fff;border-radius:99px}
@@ -85,7 +86,7 @@ h2{font-size:1.4rem;font-weight:900;margin:30px 0 14px}
 .gift::after{content:"";position:absolute;left:8px;top:-7px;width:12px;height:8px;border:3px solid var(--r);border-bottom:0;border-radius:8px 8px 0 0}
 .gift.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes pop{from{transform:translateY(-30px) scale(.3);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.bulb,.gift.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.bl,.gift.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -118,7 +119,6 @@ h2{font-size:1.4rem;font-weight:900;margin:30px 0 14px}
 </header>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="fab">
-  <button id="sndBtn" type="button" data-t="tSound">🔔</button>
   <button id="lightBtn" type="button" data-t="tLights">💡</button>
   <button id="snowBtn" type="button" data-t="tSnow">❄️</button>
 </div>
@@ -191,7 +191,7 @@ nSlow:"Данные загружаются дольше обычного. Про
 sFill:"Укажите имя и что вы хотите",sWait:"Подождите, данные ещё загружаются",sHave:"Вы уже заполнили вишлист",confirm:"Сохранить вишлист? Потом изменить его будет нельзя.",
 saving:"Сохраняем…",saved:"Сохранено ✓",sFail:"Не удалось сохранить. Попробуйте ещё раз",thanks:"Спасибо! Жду подарков 🎁",
 p1:"Хо-хо-хо! 🎄",p2:"Заполни вишлист! 🎁",p3:"Я слежу за подарками 👀",p4:"С Новым годом! ✨",
-treeEmpty:"Под ёлкой пока пусто — будьте первым!",treeN:n=>"Подарков под ёлкой: "+n,tSound:"Звук колокольчиков",tSnow:"Снег",tLights:"Гирлянда"},
+treeEmpty:"Под ёлкой пока пусто — будьте первым!",treeN:n=>"Подарков под ёлкой: "+n,tSnow:"Снег",tLights:"Гирлянда"},
 uz:{tag:"🎁 Yangi yil",h1:"Maxfiy Santa",sub:"Istaklar ro‘yxatingizni to‘ldiring — barcha ishtirokchilar uni o‘qiy oladi.",sum:"Sovg‘aning minimal narxi — 200 000 so‘m",
 done:"✅ Istaklar ro‘yxatingiz saqlandi. Uni qayta to‘ldirib yoki o‘zgartirib bo‘lmaydi — tuzatish kerak bo‘lsa, tashkilotchiga yozing.",
 lName:"Ismingiz *",lWants:"Nima olishni istardingiz *",phWants:"Sovg‘a g‘oyalari, qiziqishlar, yoqtirgan narsalar…",lLinks:"Xohlagan narsalaringiz havolalari",phLinks:"Har bir havola yangi qatordan",lNo:"Nima sovg‘a qilinmasin",
@@ -202,7 +202,7 @@ nSlow:"Ma’lumotlar odatdagidan uzoqroq yuklanmoqda. Internetni tekshiring.",nL
 sFill:"Ism va xohlagan narsangizni kiriting",sWait:"Kuting, ma’lumotlar yuklanmoqda",sHave:"Siz allaqachon to‘ldirgansiz",confirm:"Saqlansinmi? Keyin o‘zgartirib bo‘lmaydi.",
 saving:"Saqlanmoqda…",saved:"Saqlandi ✓",sFail:"Saqlab bo‘lmadi. Qayta urinib ko‘ring",thanks:"Rahmat! Sovg‘alarni kutaman 🎁",
 p1:"Ho-ho-ho! 🎄",p2:"Istaklaringni yoz! 🎁",p3:"Sovg‘alarni kuzatib turibman 👀",p4:"Yangi yil bilan! ✨",
-treeEmpty:"Archa ostida hozircha bo‘sh — birinchi bo‘ling!",treeN:n=>"Archa ostidagi sovg‘alar: "+n,tSound:"Qo‘ng‘iroq ovozi",tSnow:"Qor",tLights:"Girlyanda"}
+treeEmpty:"Archa ostida hozircha bo‘sh — birinchi bo‘ling!",treeN:n=>"Archa ostidagi sovg‘alar: "+n,tSnow:"Qor",tLights:"Girlyanda"}
 };
 let LANG="ru";
 const T=(k,a)=>{const v=I18N[LANG][k];return typeof v==="function"?v(a):v};
@@ -297,37 +297,23 @@ function setSnow(on){
 
 // ===== гирлянда =====
 function drawGarland(){
-  const w=innerWidth,n=Math.max(5,Math.round(w/60)),st=w/n,COL=["#ff4d4d","#ffd23f","#4ade80","#4da6ff"];
-  let d="M0 4",b="";
+  const w=innerWidth,n=Math.max(4,Math.round(w/90)),st=w/n,SAG=24;
+  const COL=["#ff5c5c","#ffd23f","#5ee08f","#5aa9ff","#ff8ad8"];
+  let wire="M0 3",b="",k=0;
   for(let i=0;i<n;i++){
-    const x0=i*st;d+=" Q"+(x0+st/2)+" 30 "+(x0+st)+" 4";
-    [.2,.5,.8].forEach((t,j)=>{
-      const x=x0+t*st,y=(1-t)*(1-t)*4+2*(1-t)*t*30+t*t*4,k=i*3+j;
-      b+='<circle class="bulb" cx="'+x.toFixed(1)+'" cy="'+(y+5).toFixed(1)+'" r="4.5" style="color:'+COL[k%4]+';animation-delay:'+((k%5)*.3)+'s"/>';
+    const x0=i*st;wire+=" Q"+(x0+st/2)+" "+(SAG+3)+" "+(x0+st)+" 3";
+    [.14,.5,.86].forEach(t=>{
+      const x=x0+t*st,y=(1-t)*(1-t)*3+2*(1-t)*t*(SAG+3)+t*t*3,c=COL[k%COL.length],dl=((k*.23)%1.8).toFixed(2);
+      const body=k%3===2
+        ?'<path class="g" d="M0 5 l2.2 5 5.2.5 -4 3.6 1.2 5.3 -4.6 -2.8 -4.6 2.8 1.2 -5.3 -4 -3.6 5.2 -.5z"/>'
+        :'<path class="g" d="M-4 5 Q-7 14 0 17.5 Q7 14 4 5Z"/><ellipse cx="-1.7" cy="10" rx="1" ry="2.4" fill="#fff" opacity=".65"/>';
+      b+='<g class="bl" style="--c:'+c+';animation-delay:'+dl+'s" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><rect x="-2.5" y="0" width="5" height="5" rx="1" fill="#b9c2c9"/>'+body+'</g>';
+      k++;
     });
   }
-  $("garland").innerHTML='<svg width="'+w+'" height="40" viewBox="0 0 '+w+' 40" aria-hidden="true"><path d="'+d+'" fill="none" stroke="#2a1f1d" stroke-width="2"/>'+b+'</svg>';
+  $("garland").innerHTML='<svg width="'+w+'" height="46" viewBox="0 0 '+w+' 46" aria-hidden="true"><path d="'+wire+'" fill="none" stroke="#0b2f23" stroke-width="2"/>'+b+'</svg>';
 }
 function setLights(on){$("garland").style.display=on?"":"none";$("lightBtn").classList.toggle("off",!on);store.set("lights",on?"1":"0")}
-
-// ===== звук колокольчика (только при нажатии кнопок) =====
-let ac=null,muted=false;
-function ding(){
-  if(muted)return;
-  try{
-    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-    if(ac.state==="suspended")ac.resume();
-    const t=ac.currentTime;
-    [[1318.5,.22,1.1],[2637,.12,.7],[3951,.06,.45]].forEach(([f,v,d])=>{
-      const o=ac.createOscillator(),g=ac.createGain();
-      o.type="sine";o.frequency.value=f;
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
-      o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.05);
-    });
-  }catch(e){}
-}
-function setSnd(on){muted=!on;$("sndBtn").textContent=on?"🔔":"🔕";$("sndBtn").classList.toggle("off",!on);store.set("snd",on?"1":"0")}
-document.addEventListener("click",e=>{if(e.target.closest("button"))ding()});
 
 // ===== жираф =====
 let bt=0;
@@ -379,10 +365,8 @@ LANG=store.get("lang")||((navigator.language||"").toLowerCase().indexOf("uz")===
 const sn=store.get("snow");
 setSnow(sn==="1"||(sn===null&&!matchMedia("(prefers-reduced-motion: reduce)").matches));
 setLights(store.get("lights")!=="0");
-setSnd(store.get("snd")!=="0");
 $("snowBtn").onclick=()=>setSnow(!snowOn);
 $("lightBtn").onclick=()=>setLights($("garland").style.display==="none");
-$("sndBtn").onclick=()=>setSnd(muted);
 drawGarland();
 addEventListener("resize",()=>{drawGarland();if(snowOn)sizeSnow()});
 applyLang();
